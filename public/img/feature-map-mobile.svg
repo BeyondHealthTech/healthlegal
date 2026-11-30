@@ -55,7 +55,7 @@
 <rect x="28" y="1214" width="664" height="2306" rx="16" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
 <text x="50" y="1258" font-size="27" font-weight="700" fill="#c2410c" text-anchor="start">クラウド基盤（国内）</text>
 <text x="50" y="1292" font-size="20" font-weight="400" fill="#475569" text-anchor="start">モダンなクラウドアーキテクチャ・物理サーバを持たない</text>
-<text x="50" y="1322" font-size="20" font-weight="600" fill="#c2410c" text-anchor="start">API ゲートウェイ（JWT 検証・TLS 1.2+・API 20経路）</text>
+<text x="50" y="1322" font-size="20" font-weight="600" fill="#c2410c" text-anchor="start">API ゲートウェイ（JWT 検証・TLS 1.2+・API 25経路）</text>
 <rect x="44" y="1336" width="632" height="618" rx="12" fill="#ffffff" stroke="#fdba74" stroke-width="1" stroke-dasharray="5 4"/>
 <text x="62" y="1374" font-size="24" font-weight="700" fill="#c2410c" text-anchor="start">認証・アカウント</text>
 <text x="62" y="1402" font-size="17" font-weight="400" fill="#64748b" text-anchor="start">認証基盤 ＋ 認証API</text>
