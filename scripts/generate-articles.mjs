@@ -54,7 +54,7 @@ const SITEMAP_STATIC_HEAD = [
   { loc: '/articles/', lastmod: '2026-09-23', changefreq: 'weekly', priority: '0.5' },
 ]
 const SITEMAP_STATIC_TAIL = [
-  { loc: '/privacy/', lastmod: '2026-08-21', changefreq: 'yearly', priority: '0.3' },
+  { loc: '/privacy/', lastmod: '2026-12-01', changefreq: 'yearly', priority: '0.3' },
 ]
 
 const marked = new Marked({ gfm: true })
