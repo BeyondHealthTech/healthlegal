@@ -15,7 +15,7 @@ export default function Footer() {
             href="./privacy/"
             className="text-slate-300 underline hover:text-white"
           >
-            プライバシーポリシー
+            プライバシーポリシー・利用者情報の外部送信
           </a>
         </p>
         <p className="text-slate-400 text-sm">

@@ -54,7 +54,7 @@ const SITEMAP_STATIC_HEAD = [
   { loc: '/articles/', lastmod: '2026-09-23', changefreq: 'weekly', priority: '0.5' },
 ]
 const SITEMAP_STATIC_TAIL = [
-  { loc: '/privacy/', lastmod: '2026-08-21', changefreq: 'yearly', priority: '0.3' },
+  { loc: '/privacy/', lastmod: '2026-12-01', changefreq: 'yearly', priority: '0.3' },
 ]
 
 const marked = new Marked({ gfm: true })
@@ -206,6 +206,14 @@ function articleEntryHtml(a) {
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
+      // 運営者の閲覧の目印: ?bht_internal=1 を一度開いたブラウザは以後 traffic_type=internal（?bht_internal=0 で解除）。
+      // GA4 の「内部トラフィック」のデータフィルタで除外する。set は config より前（初回の page_view から付く）
+      try {
+        var bhtQ = new URLSearchParams(location.search).get('bht_internal');
+        if (bhtQ === '1') localStorage.setItem('bht_traffic_internal', '1');
+        if (bhtQ === '0') localStorage.removeItem('bht_traffic_internal');
+        if (localStorage.getItem('bht_traffic_internal') === '1') gtag('set', { traffic_type: 'internal' });
+      } catch (e) {}
       gtag('config', 'G-5S8MK6W5QD');
     </script>
   </head>
@@ -251,6 +259,14 @@ function articlesIndexEntryHtml() {
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
+      // 運営者の閲覧の目印: ?bht_internal=1 を一度開いたブラウザは以後 traffic_type=internal（?bht_internal=0 で解除）。
+      // GA4 の「内部トラフィック」のデータフィルタで除外する。set は config より前（初回の page_view から付く）
+      try {
+        var bhtQ = new URLSearchParams(location.search).get('bht_internal');
+        if (bhtQ === '1') localStorage.setItem('bht_traffic_internal', '1');
+        if (bhtQ === '0') localStorage.removeItem('bht_traffic_internal');
+        if (localStorage.getItem('bht_traffic_internal') === '1') gtag('set', { traffic_type: 'internal' });
+      } catch (e) {}
       gtag('config', 'G-5S8MK6W5QD');
     </script>
   </head>
