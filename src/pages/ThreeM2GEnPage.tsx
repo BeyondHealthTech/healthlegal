@@ -48,12 +48,12 @@ const deltas = [
   {
     title: "A Japan-specific item list",
     have: "Controls mapped to ISO 27001 Annex A, the SOC 2 criteria, or the HIPAA Security Rule.",
-    add: "A position on each of the 416 control items in the METI/MIC guideline, tied to the matching MHLW guideline clauses. Your existing controls are the evidence; the mapping is the new work.",
+    add: "A position on each of the 416 control items in the METI/MIC guideline, cross-referenced to the MHLW guideline clauses. Your existing controls are the evidence; the mapping is the new work.",
   },
   {
     title: "The institution’s own questionnaire",
     have: "Security questionnaires answered in your own format, in English.",
-    add: "The MDS/SDS form, in Japanese. The MHLW guideline tells institutions to select vendors whose listed items are all “Yes” or “Not applicable”, so a single “No” creates extra risk assessment work for your customer.",
+    add: "The MDS/SDS form, in Japanese. For institutions that outsource system maintenance to their vendors, the MHLW guideline says to select vendors whose listed items are all “Yes” or “Not applicable”, so a single “No” creates extra risk assessment work for your customer.",
   },
   {
     title: "Where the data sits, and under whose law",
@@ -75,7 +75,7 @@ const deltas = [
 // 416 と 99 の見出し（日本語ページの volumeHeadline と同じ枠組み）
 const headline = [
   { number: "416", label: "Control items", desc: "METI/MIC guideline, Appendix 2. The unit a vendor works through." },
-  { number: "99", label: "Confirmation items", desc: "MHLW guideline Ver. 7.0: MDS 41 + SDS 58. What institutions use to select a vendor." },
+  { number: "99", label: "Confirmation items", desc: "MHLW guideline Ver. 7.0, part for institutions that outsource maintenance: MDS 41 + SDS 58. Used to select a vendor." },
   { number: "94 / 99", label: "Answers that meet the selection criterion (our standard configuration)", desc: "No “No” answers. 15 of the 94 depend on filling figures into your rules or on agreement with the institution; the remaining 5 are decided by product functions and assessed case by case." },
 ];
 
@@ -85,7 +85,7 @@ const funnel = [
     count: "167",
     share: 40,
     title: "Out of scope by design",
-    body: "Items that no longer apply once the architecture is chosen. Example: with no self-owned servers, 80 items on physical safeguards fall away. We document the reason for each exclusion.",
+    body: "Items that no longer apply once the architecture is chosen. Example: with no self-owned servers, 80 items fall away, physical safeguards among them. We document the reason for each exclusion.",
     bar: "bg-slate-300 text-slate-700",
     dot: "bg-slate-300",
   },
@@ -111,7 +111,7 @@ const assets = [
   {
     number: "416",
     label: "Standard answer database",
-    body: "A judgement and a response policy for every one of the 416 control items, checked item by item against Appendix 2 of the METI/MIC guideline and linked to 371 clause references in the MHLW guideline.",
+    body: "A judgement and a response policy for every one of the 416 control items, checked item by item against Appendix 2 of the METI/MIC guideline. 343 of the items carry references to MHLW guideline clauses, 371 references in total.",
   },
   {
     number: "99 / 197",
@@ -216,7 +216,7 @@ const faqs = [
   },
   {
     q: "What language are the deliverables in?",
-    a: "Japanese. Disclosure statements, rules and procedures are reviewed by Japanese institutions and distributors, so they are prepared in the language they will be read in. Consultations and working sessions with your team are in English.",
+    a: "Japanese. Disclosure statements, rules and procedures are reviewed by Japanese institutions and distributors, so they are prepared in the language they will be read in. You can contact us and hold the first consultation in English.",
   },
   {
     q: "Does it work with our existing cloud and architecture?",
@@ -281,8 +281,8 @@ export default function ThreeM2GEnPage() {
   return (
     <div lang="en">
       <header className="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-200">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
-          <a href="../../" className="text-xl font-bold text-primary-700">HealthLegal</a>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
+          <a href="../../" className="text-lg sm:text-xl font-bold text-primary-700">HealthLegal</a>
           <nav aria-label="On this page" className="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
             <a href="#asks" className="hover:text-primary-700">What you are asked for</a>
             <a href="#delta" className="hover:text-primary-700">What Japan adds</a>
@@ -290,10 +290,11 @@ export default function ThreeM2GEnPage() {
             <a href="#pricing" className="hover:text-primary-700">Pricing</a>
             <a href="#faq" className="hover:text-primary-700">FAQ</a>
           </nav>
-          <div className="flex items-center gap-4 shrink-0">
-            <a href="../../3m2g/" lang="ja" hrefLang="ja" className="text-sm font-semibold text-slate-600 hover:text-primary-700">日本語</a>
-            <a href="#contact" className="px-5 py-2 bg-primary-600 text-white text-sm font-semibold rounded-lg hover:bg-primary-700 transition-colors">
-              Free consultation
+          <div className="flex items-center gap-3 sm:gap-4">
+            <a href="../../3m2g/" lang="ja" hrefLang="ja" className="text-sm font-semibold text-slate-600 hover:text-primary-700 whitespace-nowrap">日本語</a>
+            <a href="#contact" className="px-3 sm:px-5 py-2 bg-primary-600 text-white text-sm font-semibold rounded-lg hover:bg-primary-700 transition-colors whitespace-nowrap">
+              <span className="sm:hidden">Contact</span>
+              <span className="hidden sm:inline">Free consultation</span>
             </a>
           </div>
         </div>
@@ -416,7 +417,7 @@ export default function ThreeM2GEnPage() {
               416 items to work through, 99 to answer
             </h2>
             <p className="text-slate-600 text-center leading-relaxed max-w-3xl mx-auto mb-10">
-              The goal is to meet the institution’s selection criterion: every confirmation item answered “Yes” or “Not applicable”.
+              The goal is to meet the selection criterion the MHLW guideline gives institutions: every confirmation item answered “Yes” or “Not applicable”.
               The 416 control items are the work behind those answers.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
