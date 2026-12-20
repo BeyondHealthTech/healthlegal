@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
 import App from './App.tsx'
 import ThreeM2GPage from './pages/ThreeM2GPage'
+import ThreeM2GEnPage from './pages/ThreeM2GEnPage'
 import SdsCheckPage from './pages/SdsCheckPage'
 import ClinicCheckPage from './pages/ClinicCheckPage'
 import PrivacyPage from './pages/PrivacyPage'
@@ -37,6 +38,14 @@ export function render3m2g(): string {
   return renderToString(
     <StrictMode>
       <ThreeM2GPage />
+    </StrictMode>,
+  )
+}
+
+export function render3m2gEn(): string {
+  return renderToString(
+    <StrictMode>
+      <ThreeM2GEnPage />
     </StrictMode>,
   )
 }

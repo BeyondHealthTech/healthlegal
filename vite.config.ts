@@ -30,6 +30,8 @@ export default defineConfig({
         main: resolve(__dirname, 'index.html'),
         // 3M2G対応パッケージの販売専用ページ（/3m2g/）
         '3m2g': resolve(__dirname, '3m2g/index.html'),
+        // 海外企業向けの英語の入口ページ（/en/3m2g/）
+        '3m2g-en': resolve(__dirname, 'en/3m2g/index.html'),
         // SDSギャップ診断（/sds-check/・ブラウザ内判定）
         'sds-check': resolve(__dirname, 'sds-check/index.html'),
         // 医療機関・薬局向け サイバーセキュリティ自己点検（/clinic-check/・ブラウザ内判定）

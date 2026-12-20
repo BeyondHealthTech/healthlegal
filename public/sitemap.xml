@@ -13,6 +13,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://healthlegal.beyondht.jp/en/3m2g/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://healthlegal.beyondht.jp/sds-check/</loc>
     <lastmod>2026-10-13</lastmod>
     <changefreq>monthly</changefreq>
