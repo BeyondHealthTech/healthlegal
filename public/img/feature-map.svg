@@ -70,7 +70,7 @@
 <text x="644.0" y="476.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="middle">JWT 検証</text>
 <text x="644.0" y="496.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="middle">TLS 1.2+</text>
 <text x="644.0" y="516.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="middle"></text>
-<text x="644.0" y="536.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="middle">API 20経路</text>
+<text x="644.0" y="536.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="middle">API 25経路</text>
 <line x1="529" y1="276" x2="580" y2="276" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
 <text x="555.5" y="266" font-size="11" font-weight="700" fill="#475569" text-anchor="middle">HTTPS</text>
 <rect x="720" y="148" width="405.0" height="349" rx="10" fill="#ffffff" fill-opacity="0.55" stroke="#fdba74" stroke-dasharray="4 3"/>
