@@ -160,6 +160,35 @@ export default function ArticlePage({ article }: { article: ArticleData }) {
                 </svg>
               </a>
             </div>
+            ) : article.cta.selfCheck === "sds" ? (
+            <div className="mt-10 rounded-xl border border-slate-700 bg-slate-800/60 px-6 py-6 text-left max-w-xl mx-auto">
+              <p className="text-accent-400 text-sm font-semibold mb-1">無料診断（事業者向け・登録不要）</p>
+              <p className="text-white font-bold mb-2">SDS ギャップ診断（約3分）</p>
+              <p className="text-slate-300 text-sm mb-4 leading-relaxed">
+                医療機関から求められる MDS/SDS（第7.0版 別紙 99項目）に、現状の構成でどこまで「はい／対象外」と回答できるかを判定し、残る項目の一覧を表示します。入力は構成の事実だけで、回答は送信されません。
+              </p>
+              <a
+                href="../../sds-check/"
+                className="inline-flex items-center gap-1 text-accent-400 font-semibold hover:text-accent-300 transition-colors"
+              >
+                診断を始める
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+              <p className="text-slate-400 text-sm mt-5 leading-relaxed">
+                全27問の解説つき PDF をメールで受け取りたい方は{" "}
+                <a
+                  href={CHECKLIST_FORM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-slate-200 underline hover:text-white"
+                >
+                  3省2ガイドライン セルフチェック（27問・約8分）
+                </a>
+                へ。
+              </p>
+            </div>
             ) : (
             <div className="mt-10 rounded-xl border border-slate-700 bg-slate-800/60 px-6 py-6 text-left max-w-xl mx-auto">
               <p className="text-accent-400 text-sm font-semibold mb-1">無料セルフチェック</p>
