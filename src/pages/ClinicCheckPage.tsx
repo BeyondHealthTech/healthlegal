@@ -14,6 +14,7 @@ import {
   type ClinicAnswers,
   type ClinicSection,
 } from "../content/clinic-checklist";
+import VendorRequest from "../components/VendorRequest";
 
 // 医療機関・薬局向け サイバーセキュリティ自己点検（/clinic-check/）。bht-ops Issue #264。
 // 設問は厚労省 令和8年度版チェックリスト（医療機関・薬局確認用）の19項目そのまま。
@@ -149,7 +150,7 @@ export default function ClinicCheckPage() {
               {step === 0 && (
                 <div className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 mb-5">
                   <label className="block font-semibold text-slate-900 mb-2" htmlFor="facility">
-                    施設名（任意・結果の表示と印刷にのみ使用）
+                    施設名（任意・結果の表示と印刷、事業者への依頼文に使用。送信されません）
                   </label>
                   <input
                     id="facility"
@@ -339,6 +340,7 @@ export default function ClinicCheckPage() {
                   <li>
                     システムを提供している事業者ごとに<strong>「事業者確認用」チェックリスト</strong>を送り、回答と MDS/SDS を回収する。
                     「対象外」と回答された項目は医療機関側の責任になるので、認識が合っているか確認する。
+                    <a href="#vendor-request" className="text-primary-700 underline font-semibold print:hidden">依頼文のひな形を使う</a>
                   </li>
                   <li>現物4点（台帳・連絡体制図・BCP・運用管理規程）を揃え、年1回この点検を繰り返す。</li>
                 </ol>
@@ -408,8 +410,22 @@ export default function ClinicCheckPage() {
                 <p className="text-sm font-semibold text-slate-900 mb-1">システムを提供している事業者の方へ</p>
                 <p className="text-sm text-slate-700 leading-relaxed">
                   医療機関から「事業者確認用」チェックリストと MDS/SDS の提出を求められたら、
-                  <a href="../sds-check/" className="text-primary-700 underline font-semibold">SDS ギャップ診断（99項目・無料）</a>
-                  で、現在の構成でどこまで「はい／対象外」と答えられるかを確認できます。
+                  <a
+                    href="../sds-check/"
+                    onClick={() => track("clinic_check_cta", { cta: "vendor_sds" })}
+                    className="text-primary-700 underline font-semibold"
+                  >
+                    SDS ギャップ診断（99項目・無料）
+                  </a>
+                  で、現在の構成でどこまで「はい／対象外」と答えられるかを確認できます。「事業者確認用」15項目の書き方は
+                  <a
+                    href="../articles/vendor-checklist-r8-answer-guide/"
+                    onClick={() => track("clinic_check_cta", { cta: "vendor_guide" })}
+                    className="text-primary-700 underline font-semibold"
+                  >
+                    事業者向けの解説記事
+                  </a>
+                  で整理しています。
                 </p>
               </div>
 
@@ -421,6 +437,11 @@ export default function ClinicCheckPage() {
                 </li>
                 <li>※ 二要素認証（2-⑪・2-⑫）は「令和9年度以降の初回システム更改時に実装予定」でも「はい」にできます。</li>
                 <li>※ 事業者と保守契約がない機器については、2-②・2-③の確認は求められません（その機器の保守責任は医療機関側にあります）。</li>
+                <li>
+                  ※ 2026年12月23日の中央社会保険医療協議会 総会で、電子的診療情報連携体制整備加算1・2などの要件に、このチェックリストのウェブサイトへの掲示と
+                  年1回以上の更新を加える案が示されました。掲示は経過措置を検討中で、確定した内容は今後の告示・通知でご確認ください（
+                  <a href="https://www.mhlw.go.jp/content/10808000/001785126.pdf" className="underline">厚生労働省の資料</a>）。
+                </li>
               </ul>
 
               <div className="mt-8 flex flex-wrap gap-3 print:hidden">
@@ -438,6 +459,11 @@ export default function ClinicCheckPage() {
             </div>
           </section>
         )}
+
+        <VendorRequest
+          facilityName={facilityName}
+          onCopy={() => track("clinic_check_cta", { cta: "vendor_request" })}
+        />
       </main>
 
       <footer className="py-8 px-6 bg-slate-950 print:hidden">
