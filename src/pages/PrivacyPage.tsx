@@ -6,7 +6,7 @@ const h2Class = "text-xl sm:text-2xl font-bold text-slate-900 mt-12 mb-4 leading
 const pClass = "text-slate-700 leading-relaxed mb-4";
 const liClass = "text-slate-700 leading-relaxed";
 
-const LAST_UPDATED = "2026年8月21日";
+const LAST_UPDATED = "2026年12月1日";
 
 export default function PrivacyPage() {
   return (
@@ -79,28 +79,73 @@ export default function PrivacyPage() {
               （お問い合わせ・診断フォームの受付および回答の保管）
             </li>
             <li className={liClass}>
-              <span className="font-semibold">Google Analytics</span>
-              （アクセス状況の把握）。本サービスは Cookie を利用してアクセス情報を収集しますが、これらは個人を特定するものではありません。Cookie
-              の利用はブラウザの設定で無効化できます。
+              <span className="font-semibold">Google アナリティクス</span>
+              （アクセス状況の把握）。送信する情報・送信先・目的は、次の「5. 利用者情報の外部送信」に記載しています。
             </li>
           </ul>
 
-          <h2 className={h2Class}>5. 安全管理</h2>
+          <h2 id="external-transmission" className={`${h2Class} scroll-mt-24`}>5. 利用者情報の外部送信</h2>
+          <p className={pClass}>
+            本サイトでは、アクセス状況を把握してサイトと無料診断を改善するため、ページを開いたときに、お使いのブラウザから次の事業者へ、利用者に関する情報が送信されます（電気通信事業法第27条の12に基づく公表事項）。
+          </p>
+          <div className="overflow-x-auto mb-4">
+            <table className="w-full text-sm border border-slate-200">
+              <tbody className="align-top">
+                <tr className="border-b border-slate-200">
+                  <th className="bg-slate-50 text-left font-semibold text-slate-800 p-3 w-32">外部サービス</th>
+                  <td className="p-3 text-slate-700">Google アナリティクス</td>
+                </tr>
+                <tr className="border-b border-slate-200">
+                  <th className="bg-slate-50 text-left font-semibold text-slate-800 p-3">送信先</th>
+                  <td className="p-3 text-slate-700">Google LLC（米国）</td>
+                </tr>
+                <tr className="border-b border-slate-200">
+                  <th className="bg-slate-50 text-left font-semibold text-slate-800 p-3">送信される情報</th>
+                  <td className="p-3 text-slate-700">
+                    Cookie 等に保存されたブラウザごとの識別子、閲覧したページの URL とタイトル、参照元の URL、閲覧した日時、ページ内の操作（スクロール、ページ内の各部の表示、ボタンやリンクのクリック、無料診断の開始・完了と結果の件数〔「はい」と「要対応」などの数〕）、ブラウザ・端末の種類、言語、画面の大きさ、IP アドレス。
+                    無料診断の回答の中身、入力したサービス名、お名前やメールアドレスは送信しません。
+                  </td>
+                </tr>
+                <tr className="border-b border-slate-200">
+                  <th className="bg-slate-50 text-left font-semibold text-slate-800 p-3">利用目的</th>
+                  <td className="p-3 text-slate-700">
+                    当社: アクセス状況とページ・無料診断の使われ方を集計して把握し、内容の改善に役立てるため。
+                    Google LLC: Google アナリティクスのサービスの提供と、同社のポリシーに定める目的のため（
+                    <a href="https://policies.google.com/technologies/partner-sites?hl=ja" className="text-primary-600 hover:text-primary-700 underline" target="_blank" rel="noopener noreferrer">Google のサービスを使用するサイトやアプリから収集した情報の Google による使用</a>
+                    ）。
+                  </td>
+                </tr>
+                <tr>
+                  <th className="bg-slate-50 text-left font-semibold text-slate-800 p-3">送信を止める方法</th>
+                  <td className="p-3 text-slate-700">
+                    ブラウザの設定で Cookie を無効にするか、Google が提供する
+                    <a href="https://tools.google.com/dlpage/gaoptout?hl=ja" className="text-primary-600 hover:text-primary-700 underline" target="_blank" rel="noopener noreferrer">Google アナリティクス オプトアウト アドオン</a>
+                    を使うと、Google アナリティクスへの送信を止められます。止めても本サイトはそのままご利用いただけます。
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p className={pClass}>
+            このほか、文字を表示するために Google Fonts（Google LLC）から書体を読み込んでおり、その際に IP アドレスやブラウザの種類が同社に送られます。
+          </p>
+
+          <h2 className={h2Class}>6. 安全管理</h2>
           <p className={pClass}>
             当社は、取得した個人情報の漏えい・滅失・毀損の防止その他の安全管理のために必要かつ適切な措置を講じます。
           </p>
 
-          <h2 className={h2Class}>6. 開示・訂正・削除等の請求</h2>
+          <h2 className={h2Class}>7. 開示・訂正・削除等の請求</h2>
           <p className={pClass}>
             ご本人から、当社が保有する個人情報の開示・訂正・利用停止・削除等のご請求があった場合は、ご本人であることを確認のうえ、法令に従い合理的な範囲で速やかに対応します。ご請求は、下記のお問い合わせ窓口までご連絡ください。
           </p>
 
-          <h2 className={h2Class}>7. 本ポリシーの変更</h2>
+          <h2 className={h2Class}>8. 本ポリシーの変更</h2>
           <p className={pClass}>
             当社は、必要に応じて本ポリシーを変更することがあります。変更後の本ポリシーは、本サイトに掲載した時点から効力を生じるものとします。
           </p>
 
-          <h2 className={h2Class}>8. お問い合わせ窓口</h2>
+          <h2 className={h2Class}>9. お問い合わせ窓口</h2>
           <p className={pClass}>
             本ポリシーおよび個人情報の取扱いに関するお問い合わせは、本サイトの
             <a href="../#contact" className="text-primary-600 hover:text-primary-700 underline">
