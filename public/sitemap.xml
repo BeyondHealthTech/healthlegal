@@ -20,7 +20,7 @@
   </url>
   <url>
     <loc>https://healthlegal.beyondht.jp/clinic-check/</loc>
-    <lastmod>2026-11-01</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -31,6 +31,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://healthlegal.beyondht.jp/articles/vendor-checklist-r8-answer-guide/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://healthlegal.beyondht.jp/articles/zero-trust-guideline-mapping/</loc>
     <lastmod>2026-11-02</lastmod>
     <changefreq>monthly</changefreq>
@@ -38,7 +44,7 @@
   </url>
   <url>
     <loc>https://healthlegal.beyondht.jp/articles/clinic-cyber-checklist-r8/</loc>
-    <lastmod>2026-11-01</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
