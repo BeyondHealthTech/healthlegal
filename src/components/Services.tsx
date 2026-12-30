@@ -94,6 +94,18 @@ export default function Services() {
             </svg>
           </span>
         </a>
+
+        {/* 生成AIを病院に提供する事業者向けの案内（専用ページ）への導線 */}
+        <a
+          href="./ai-vendors/"
+          className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-primary-200 bg-primary-50 px-8 py-5 hover:bg-primary-100 transition-colors"
+        >
+          <span>
+            <span className="block text-primary-700 text-sm font-semibold mb-1">生成AIを病院に提供する事業者の方へ</span>
+            <span className="block text-slate-900 font-bold">AI事業者ガイドラインの対応表と、病院向けの研修教材を作成します</span>
+          </span>
+          <span className="shrink-0 text-primary-700 text-sm font-semibold">詳しく見る →</span>
+        </a>
       </div>
     </section>
   );
