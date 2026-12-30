@@ -8,17 +8,17 @@ const QA_URL = "https://kouseikyoku.mhlw.go.jp/chugokushikoku/000479646.pdf";
 
 const requirements = [
   {
-    condition: "電子カルテなどと連動する製品は、3省2ガイドラインに準拠していること",
+    condition: "電子カルテなどと連動して医療情報を扱う製品は、3省2ガイドラインに準拠していること",
     question: "患者の情報はどこに保存され、誰が見られるか",
-    docs: "セキュリティ開示書（SDS）",
+    docs: "セキュリティ開示書（SDS）、AIの説明書（データの流れ）",
   },
   {
     condition: "AIを用いる製品は、AI事業者ガイドラインに基づくリスク対策を講じた事業者が提供していること",
     question: "どの項目にどう対応し、何で裏付けられるか",
-    docs: "AI事業者ガイドライン対応表、リスクと対策の一覧、AIの説明書",
+    docs: "AI事業者ガイドライン対応表、リスクと対策の一覧",
   },
   {
-    condition: "すべての医師事務作業補助者に、操作方法と生成AIの適切な利用の研修を実施すること",
+    condition: "すべての医師事務作業補助者に、操作方法と生成AIの適切な利用の研修を行い、全員が常時使える体制を整えること",
     question: "この製品で起きやすい誤りと、注意点は何か",
     docs: "研修教材、受講記録のひな形",
   },
@@ -30,7 +30,7 @@ const documents = [
   { name: "研修教材", body: "製品で起きやすい誤りを題材にした、練習と確認テストつきのスライド。" },
   { name: "AIの説明書", body: "使える場面と使わない場面、データの流れ、評価の結果。" },
   { name: "セキュリティ開示書（SDS）", body: "JAHIS の様式（Ver.5.0・197問）に、製品の実態で回答。" },
-  { name: "提出書", body: "病院の確認事項と、答えが載っている資料の場所を1枚に。" },
+  { name: "提出書", body: "病院の確認事項と、答えが載っている資料の場所の一覧。" },
   { name: "病院用のひな形", body: "受講記録など、病院が記入する様式。" },
 ];
 
@@ -39,7 +39,7 @@ const matrixRows = [
     id: "P-2) i",
     need: "さまざまな条件でも性能を保ち、不適切な出力を抑える",
     action: "診断・治療の提案を出さない設計にした。長い記録、略語の多い記録、記載が矛盾する記録でも評価した",
-    proof: "AIの説明書 1・5・6章",
+    proof: "AIの説明書 1・5・6章、リスクと対策の一覧",
     status: "対応済み",
   },
   {
@@ -53,7 +53,7 @@ const matrixRows = [
     id: "P-7) i",
     need: "個人情報の入力などについて注意を促す",
     action: "入力画面に「必要な部分だけ」「患者を確かめる」と表示し、研修でも扱う",
-    proof: "画面の表示、研修教材",
+    proof: "画面の表示、AIの説明書 6章、研修教材",
     status: "対応済み",
   },
 ];
@@ -100,7 +100,7 @@ const faqs = [
   },
   {
     q: "病院の側では、ほかに何が必要ですか？",
-    a: "医師または医師事務作業補助者の過半数が毎週使うこと、すべての医師事務作業補助者への研修などです。届出の要件は、管轄の地方厚生局にご確認ください。",
+    a: "業務の効率化が顕著なこと、医師または医師事務作業補助者の過半数が毎週使うこと、研修と利用体制、導入前後の評価などです。新しく届け出る場合は、直近3か月以上、この数え方を使わずに同じか上位の配置区分を算定していることも必要です。詳しくは管轄の地方厚生局にご確認ください。",
   },
   {
     q: "相談に、患者の情報は必要ですか？",
@@ -169,8 +169,8 @@ export default function AiVendorsPage() {
               <span className="inline-block">資料に</span>
             </h1>
             <p className="text-slate-600 text-lg leading-relaxed max-w-2xl mx-auto mb-10">
-              生成AIを活用する病院は、条件を満たすと医師事務作業補助者1人を1.2人と数えられます（令和8年度改定）。
-              その条件に、事業者のリスク対策と職員の研修が入りました。対応表、研修教材、SDS の作成を支援します。
+              医師事務作業補助体制加算では、生成AIの文書作成補助システムを導入して要件を満たす病院が、補助者1人を1.2人と数えられるようになりました（令和8年度改定）。
+              その要件に、事業者のリスク対策と職員の研修が入っています。対応表、研修教材、SDS の作成を支援します。
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <ConsultLink
@@ -223,7 +223,7 @@ export default function AiVendorsPage() {
               <a href={QA_URL} target="_blank" rel="noopener noreferrer" className="underline hover:text-primary-700">
                 令和8年3月31日 疑義解釈
               </a>
-              。通知は資料の様式を定めていません。中央と右の列は HealthLegal の整理です。
+              。中央と右の列は HealthLegal の整理で、病院の届出様式とは別の説明資料です。
             </p>
           </div>
         </section>
@@ -355,7 +355,7 @@ export default function AiVendorsPage() {
               ))}
             </dl>
             <p className="mt-10 text-primary-100 leading-relaxed">
-              メドテック企業での CTO 経験を持ち、SaMD の薬事対応、クラウドセキュリティ構築、プロダクト開発を実務で担ってきたメンバーが監修します。
+              メドテック企業での CTO 経験を持ち、SaMD の薬事対応、クラウドセキュリティ構築、プロダクト開発を実務で担ってきたメンバーが、標準回答と文書ひな形を監修しています。
               大学病院との共同研究から事業化した医用画像 AI の SaaS で、416項目の判定と SDS の整備を行った実績があります。
             </p>
             <p className="mt-4 text-primary-100 leading-relaxed">
@@ -420,7 +420,7 @@ export default function AiVendorsPage() {
           <p className="text-slate-400 text-sm mb-3">
             <a href="../privacy/" className="text-slate-300 underline hover:text-white">プライバシーポリシー</a>
           </p>
-          <p className="text-slate-400 text-sm">&copy; {new Date().getFullYear()} HealthLegal</p>
+          <p className="text-slate-400 text-sm" suppressHydrationWarning>&copy; {new Date().getFullYear()} HealthLegal</p>
         </div>
       </footer>
     </>
