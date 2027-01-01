@@ -14,8 +14,12 @@ export interface ArticleCta {
   body: string
   /** Healthcare Startup Board への導線段落を出すか */
   showBoard?: boolean
-  /** CTA のセルフチェック枠。'clinic' は医療機関向け19項目自己点検（/clinic-check/）、省略時は事業者向け27問 */
-  selfCheck?: 'vendor' | 'clinic'
+  /**
+   * CTA のセルフチェック枠。'clinic' は医療機関向け19項目自己点検（/clinic-check/）、
+   * 'sds' は事業者向けの SDS ギャップ診断（/sds-check/・送信なし）を主にして27問を添える、
+   * 'vendor'・省略時は事業者向け27問
+   */
+  selfCheck?: 'vendor' | 'clinic' | 'sds'
 }
 
 export interface ArticleMeta {
